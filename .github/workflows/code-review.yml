@@ -1,0 +1,21 @@
+name: Code Review
+
+# Automated security & code-quality review on every pull request that touches
+# Python, using the reusable detector action.
+on:
+  pull_request:
+    paths:
+      - "**.py"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: prachiipahwa/code-review-vulnerability-detector@v1
